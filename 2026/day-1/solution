@@ -1,0 +1,15 @@
+#! /usr/bin/env bash
+
+sort_options='-r'
+if [ $# -gt 0 ]; then
+    sort_options=
+fi
+
+
+sort < input.txt |
+    uniq -c |
+    sort $sort_options |
+    head -3 |
+    awk '{print $2}' |
+    paste - -sd* |
+    bc
