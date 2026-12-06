@@ -1,0 +1,33 @@
+#! /usr/bin/env bash
+
+status=0
+
+result="$(./solution example-1-input.txt)"
+expected=11
+if [ "$result" != "$expected" ]; then
+    echo "$result should be $expected!"
+
+    status=1
+fi
+
+echo '=========='
+
+result="$(./solution example-2-input.txt)"
+expected=30
+if [ "$result" != "$expected" ]; then
+    echo "$result should be $expected!"
+
+    status=1
+fi
+
+echo '=========='
+
+result="$(./solution example-3-input.txt)"
+expected=35
+if [ "$result" != "$expected" ]; then
+    echo "$result should be $expected!"
+
+    status=1
+fi
+
+exit $status
