@@ -1,48 +1,86 @@
 #! /usr/bin/env node
 
-const fs = require('node:fs');
+const fs = require("node:fs");
 
-const base_path = process.argv[1].split('/').slice(0, -1).join('/');
+const base_path = process.argv[1].split("/").slice(0, -1).join("/");
 
-const input_path = process.argv[2] ?? 'input.txt';
+const input_path = process.argv[2] ?? "input.txt";
 
-const route = fs.readFileSync([base_path, input_path].join('/')).toString().trim();
+// Whether to run the logic for part two of the exercise.
+const should_pessimize = !!process.argv[3] ?? false;
+
+let route = fs
+    .readFileSync([base_path, input_path].join("/"))
+    .toString()
+    .trim();
+
+if (should_pessimize) {
+    console.warn("unpessimized", route);
+    route = pessimize(route);
+    console.warn("pessimized", route);
+}
+
+// Return a route that's been pessimized per part 2, so that it hasa
+// the same set of stops, but rearranged to maximize distance traveled.
+function pessimize(route) {
+    // Going from a stop to the next stop of the same time is the
+    // longest possible leg, so all matching letters should be grouped.
+    //
+    // Beyond that, changes between stop types can be paired for
+    // maximum length - the longest possible distance will be achieved
+    // at a given stop change by driving to the stop type _preceding_
+    // this one in the canonical ordering of `roygbv`.
+    const pessimal_rankings = {
+        r: 6,
+        v: 5,
+        b: 4,
+        g: 3,
+        y: 2,
+        o: 1,
+    };
+
+    return Array.from(route)
+        .sort((a, b) => {
+            return pessimal_rankings[b] - pessimal_rankings[a];
+        })
+        .join("");
+}
 
 function get_next_waypoint(cur_waypoint) {
     switch (cur_waypoint) {
-	// null represents the first case - implicitly, 
-    case 'r':
-	return 'o';
-	break;
+        // null represents the first case - implicitly,
+        case "r":
+            return "o";
+            break;
 
-    case 'o':
-	return 'y';
-	break;
+        case "o":
+            return "y";
+            break;
 
-    case 'y':
-	return 'g';
-	break;
+        case "y":
+            return "g";
+            break;
 
-    case 'g':
-	return 'b';
-	break;
+        case "g":
+            return "b";
+            break;
 
-    case 'b':
-	return 'v';
-	break;
+        case "b":
+            return "v";
+            break;
 
-    case 'v':
-	return 'r';
-	break;
+        case "v":
+            return "r";
+            break;
 
-    default:
-	console.error(`${cur_waypoint} is not a valid waypoint!`);
-	process.exit(1);
-	break;
+        default:
+            console.error(`${cur_waypoint} is not a valid waypoint!`);
+            process.exit(1);
+            break;
     }
 }
 
-let cur_waypoint = 'r';
+let cur_waypoint = "r";
 let waypoint_pos = 0;
 let route_pos = 0;
 let route_len = 0;
@@ -54,11 +92,13 @@ while (route_pos < route.length) {
     let leg_len = 1;
 
     while (candidate_waypoint != target_waypoint) {
-	candidate_waypoint = get_next_waypoint(candidate_waypoint);
-	leg_len += 1;
+        candidate_waypoint = get_next_waypoint(candidate_waypoint);
+        leg_len += 1;
     }
 
-    console.warn(`Moving from ${cur_waypoint} to ${target_waypoint} - ${leg_len}`);
+    console.warn(
+        `Moving from ${cur_waypoint} to ${target_waypoint} - ${leg_len}`,
+    );
 
     cur_waypoint = candidate_waypoint;
 

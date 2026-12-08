@@ -1,0 +1,43 @@
+#! /usr/bin/env bash
+
+status=0
+
+result="$(./solution example-1-part-2-input.txt pessimize)"
+expected=32
+if [ "$result" != "$expected" ]; then
+    echo "$result should be $expected!"
+
+    status=1
+fi
+
+echo '=========='
+
+result="$(./solution example-2-part-2-input.txt pessimize)"
+expected=33
+if [ "$result" != "$expected" ]; then
+    echo "$result should be $expected!"
+
+    status=1
+fi
+
+echo '=========='
+
+result="$(./solution example-3-part-2-input.txt pessimize)"
+expected=55
+if [ "$result" != "$expected" ]; then
+    echo "$result should be $expected!"
+
+    status=1
+fi
+
+echo '=========='
+
+result="$(./solution example-4-part-2-input.txt pessimize)"
+expected=103
+if [ "$result" != "$expected" ]; then
+    echo "$result should be $expected!"
+
+    status=1
+fi
+
+exit $status
